@@ -1,0 +1,858 @@
+<!DOCTYPE html>
+<html lang="bn">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>প্রস্তুতি — বাংলাদেশ প্রাকৃতিক দুর্যোগ তথ্যকেন্দ্র</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Baloo+Da+2:wght@500;600;700;800&family=Hind+Siliguri:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --navy:#0E2F3C;
+    --navy-deep:#081D26;
+    --teal:#1C6E71;
+    --teal-light:#2E8C8F;
+    --gold:#D9A441;
+    --gold-light:#EFC978;
+    --red:#C13B2F;
+    --cream:#F3ECD9;
+    --paper:#FAF6EA;
+    --ink:#1A2421;
+    --ink-soft:#4A5A56;
+    --line: rgba(20,30,28,0.12);
+    --radius: 14px;
+    --shadow: 0 10px 30px rgba(8,29,38,0.14);
+  }
+  *{box-sizing:border-box; margin:0; padding:0;}
+  html{scroll-behavior:smooth;}
+  body{
+    font-family:'Hind Siliguri', sans-serif;
+    background:var(--paper);
+    color:var(--ink);
+    line-height:1.65;
+    overflow-x:hidden;
+  }
+  h1,h2,h3,h4,.display{
+    font-family:'Baloo Da 2', 'Hind Siliguri', sans-serif;
+    font-weight:700;
+    color:var(--navy-deep);
+    letter-spacing:0.2px;
+  }
+  .mono{font-family:'JetBrains Mono', monospace;}
+  a{color:inherit; text-decoration:none;}
+  img{max-width:100%; display:block;}
+  .wrap{max-width:1160px; margin:0 auto; padding:0 24px;}
+  ::selection{background:var(--gold-light); color:var(--navy-deep);}
+
+  /* ===== texture bg ===== */
+  .rain-bg{
+    position:fixed; inset:0; pointer-events:none; z-index:0; opacity:0.05;
+    background-image: repeating-linear-gradient(115deg, var(--teal) 0, var(--teal) 1px, transparent 1px, transparent 34px);
+  }
+
+  /* ===== NAV ===== */
+  header{
+    position:sticky; top:0; z-index:100;
+    background:rgba(250,246,234,0.92);
+    backdrop-filter:blur(10px);
+    border-bottom:1px solid var(--line);
+  }
+  nav.wrap{
+    display:flex; align-items:center; justify-content:space-between;
+    height:74px;
+  }
+  .brand{display:flex; align-items:center; gap:10px;}
+  .brand-mark{
+    width:38px; height:38px; border-radius:10px;
+    background:linear-gradient(145deg, var(--teal), var(--navy));
+    display:flex; align-items:center; justify-content:center;
+    box-shadow: inset 0 0 0 2px rgba(255,255,255,0.15);
+  }
+  .brand-mark svg{width:22px; height:22px;}
+  .brand-name{font-family:'Baloo Da 2'; font-weight:700; font-size:1.15rem; color:var(--navy-deep);}
+  .brand-name span{color:var(--red);}
+  .nav-links{display:flex; align-items:center; gap:28px;}
+  .nav-links a{
+    font-size:0.96rem; font-weight:600; color:var(--ink-soft);
+    padding:6px 2px; border-bottom:2px solid transparent; transition:.2s;
+  }
+  .nav-links a:hover{color:var(--navy-deep); border-color:var(--gold);}
+  .btn{
+    display:inline-flex; align-items:center; gap:8px;
+    padding:11px 20px; border-radius:999px; font-weight:700; font-size:0.92rem;
+    border:none; cursor:pointer; transition:.2s ease;
+  }
+  .btn-primary{background:var(--navy-deep); color:var(--paper);}
+  .btn-primary:hover{background:var(--teal); transform:translateY(-1px);}
+  .btn-ghost{background:transparent; color:var(--navy-deep); border:1.5px solid var(--line);}
+  .btn-ghost:hover{border-color:var(--navy-deep);}
+  .btn-gold{background:var(--gold); color:var(--navy-deep);}
+  .btn-gold:hover{background:var(--gold-light);}
+  .btn-red{background:var(--red); color:#fff;}
+  .btn-red:hover{background:#a92f24;}
+  .btn:disabled{opacity:0.55; cursor:not-allowed;}
+  #authArea{display:flex; align-items:center; gap:12px;}
+  .user-chip{
+    display:flex; align-items:center; gap:8px; font-size:0.88rem; font-weight:600;
+    background:var(--cream); padding:8px 14px; border-radius:999px; border:1px solid var(--line);
+  }
+  .user-dot{width:8px; height:8px; border-radius:50%; background:#3E9C4F;}
+  .mobile-toggle{display:none; background:none; border:none; cursor:pointer;}
+
+  /* ===== HERO ===== */
+  .hero{
+    position:relative; padding:88px 0 70px; overflow:hidden;
+    background:
+      radial-gradient(ellipse at 80% -10%, rgba(217,164,65,0.22), transparent 55%),
+      radial-gradient(ellipse at -10% 110%, rgba(28,110,113,0.28), transparent 55%),
+      linear-gradient(180deg, var(--paper), var(--cream) 120%);
+  }
+  .hero .wrap{display:grid; grid-template-columns:1.15fr 0.85fr; gap:56px; align-items:center;}
+  .eyebrow{
+    display:inline-flex; align-items:center; gap:8px;
+    font-family:'JetBrains Mono'; font-size:0.76rem; font-weight:600; letter-spacing:1.5px;
+    text-transform:uppercase; color:var(--teal); margin-bottom:18px;
+  }
+  .eyebrow::before{content:''; width:20px; height:1.5px; background:var(--teal);}
+  .hero h1{
+    font-size:3.4rem; line-height:1.12; margin-bottom:20px;
+  }
+  .hero h1 .accent{color:var(--red);}
+  .hero p.lead{font-size:1.12rem; color:var(--ink-soft); max-width:52ch; margin-bottom:30px;}
+  .hero-cta{display:flex; gap:14px; margin-bottom:38px; flex-wrap:wrap;}
+  .hero-stats{display:flex; gap:34px; flex-wrap:wrap;}
+  .hero-stats .stat b{
+    display:block; font-family:'Baloo Da 2'; font-size:1.9rem; color:var(--navy-deep);
+  }
+  .hero-stats .stat span{font-size:0.82rem; color:var(--ink-soft); font-weight:600;}
+
+  /* signal illustration */
+  .hero-art{
+    position:relative; aspect-ratio:1/1; border-radius:24px;
+    background:linear-gradient(160deg, var(--navy), var(--navy-deep));
+    display:flex; align-items:center; justify-content:center;
+    box-shadow:var(--shadow); overflow:hidden;
+  }
+  .hero-art::after{
+    content:''; position:absolute; inset:0;
+    background:repeating-radial-gradient(circle at 50% 50%, transparent 0 26px, rgba(255,255,255,0.035) 27px 28px);
+  }
+  .hero-art svg{position:relative; z-index:2; width:78%;}
+
+  /* ===== SECTION SHELL ===== */
+  section{padding:86px 0; position:relative;}
+  .sec-head{max-width:640px; margin-bottom:50px;}
+  .sec-head .eyebrow{color:var(--red);}
+  .sec-head .eyebrow::before{background:var(--red);}
+  .sec-head h2{font-size:2.3rem; margin-bottom:14px;}
+  .sec-head p{color:var(--ink-soft); font-size:1.02rem;}
+  .band-dark{background:var(--navy-deep); color:var(--paper);}
+  .band-dark h2, .band-dark h3, .band-dark h4{color:var(--paper);}
+  .band-dark .sec-head p{color:#B9C7C4;}
+  .band-cream{background:var(--cream);}
+
+  /* ===== DISASTER GRID ===== */
+  .grid-6{display:grid; grid-template-columns:repeat(3,1fr); gap:20px;}
+  .dcard{
+    background:var(--paper); border:1px solid var(--line); border-radius:var(--radius);
+    padding:26px; cursor:pointer; transition:.25s ease; position:relative; overflow:hidden;
+  }
+  .dcard:hover{transform:translateY(-4px); box-shadow:var(--shadow); border-color:transparent;}
+  .dcard .icon-wrap{
+    width:52px; height:52px; border-radius:12px; display:flex; align-items:center; justify-content:center;
+    margin-bottom:16px;
+  }
+  .dcard .icon-wrap svg{width:26px; height:26px; stroke:#fff;}
+  .dcard h3{font-size:1.22rem; margin-bottom:8px;}
+  .dcard p.tag{font-size:0.85rem; color:var(--ink-soft); font-weight:600; margin-bottom:10px;}
+  .dcard .more{font-size:0.86rem; font-weight:700; color:var(--teal); display:flex; align-items:center; gap:5px;}
+  .dcard .details{
+    max-height:0; overflow:hidden; transition:max-height .35s ease; font-size:0.92rem; color:var(--ink-soft);
+  }
+  .dcard.open .details{max-height:340px; margin-top:14px; padding-top:14px; border-top:1px dashed var(--line);}
+  .dcard.open .more svg{transform:rotate(180deg);}
+  .dcard .details b{color:var(--ink);}
+  .dcard .details ul{margin:8px 0 0 18px;}
+
+  /* ===== SIGNAL DIAL (signature) ===== */
+  .signal-wrap{display:grid; grid-template-columns:0.9fr 1.1fr; gap:56px; align-items:center;}
+  .dial-box{
+    background:rgba(255,255,255,0.04); border:1px solid rgba(255,255,255,0.12);
+    border-radius:20px; padding:34px; display:flex; flex-direction:column; align-items:center; gap:22px;
+  }
+  .flag-row{display:grid; grid-template-columns:repeat(5,1fr); gap:10px; width:100%;}
+  .flag-btn{
+    background:rgba(255,255,255,0.06); border:1px solid rgba(255,255,255,0.14); border-radius:10px;
+    padding:12px 4px; text-align:center; cursor:pointer; transition:.2s;
+  }
+  .flag-btn b{display:block; font-family:'JetBrains Mono'; font-size:1.3rem; color:var(--gold-light);}
+  .flag-btn span{font-size:0.68rem; color:#B9C7C4;}
+  .flag-btn:hover, .flag-btn.active{background:var(--teal); border-color:var(--teal);}
+  .flag-btn.active b{color:#fff;}
+  .signal-detail{
+    background:rgba(255,255,255,0.06); border-left:3px solid var(--gold); border-radius:10px;
+    padding:20px 22px; width:100%; min-height:96px;
+  }
+  .signal-detail .lvl{font-family:'JetBrains Mono'; font-size:0.78rem; color:var(--gold-light); margin-bottom:6px; letter-spacing:1px;}
+  .signal-detail h4{color:#fff; font-size:1.05rem; margin-bottom:6px;}
+  .signal-detail p{font-size:0.9rem; color:#CFE0DD;}
+
+  /* ===== TIMELINE ===== */
+  .timeline{position:relative; padding-left:28px; border-left:2px solid var(--line);}
+  .t-item{position:relative; padding-bottom:38px;}
+  .t-item:last-child{padding-bottom:0;}
+  .t-item::before{
+    content:''; position:absolute; left:-35px; top:4px; width:12px; height:12px; border-radius:50%;
+    background:var(--red); border:3px solid var(--paper); box-shadow:0 0 0 2px var(--red);
+  }
+  .t-item .year{font-family:'JetBrains Mono'; font-weight:700; color:var(--red); font-size:0.95rem; margin-bottom:4px;}
+  .t-item h4{font-size:1.15rem; margin-bottom:6px;}
+  .t-item p{color:var(--ink-soft); font-size:0.94rem; max-width:62ch;}
+
+  /* ===== LIVE REPORTS ===== */
+  .report-shell{display:grid; grid-template-columns:0.85fr 1.15fr; gap:40px; align-items:flex-start;}
+  .report-form{
+    background:var(--paper); border:1px solid var(--line); border-radius:var(--radius); padding:28px;
+    position:sticky; top:100px;
+  }
+  .report-form h3{font-size:1.2rem; margin-bottom:6px;}
+  .report-form .hint{font-size:0.86rem; color:var(--ink-soft); margin-bottom:18px;}
+  .field{margin-bottom:14px;}
+  .field label{display:block; font-size:0.84rem; font-weight:700; margin-bottom:6px; color:var(--ink);}
+  .field select, .field input, .field textarea{
+    width:100%; padding:11px 13px; border-radius:9px; border:1.5px solid var(--line);
+    font-family:'Hind Siliguri'; font-size:0.95rem; background:#fff; color:var(--ink);
+  }
+  .field select:focus, .field input:focus, .field textarea:focus{outline:2px solid var(--teal); border-color:var(--teal);}
+  .field textarea{resize:vertical; min-height:80px;}
+  #formMsg{font-size:0.85rem; margin-top:10px; font-weight:600;}
+  .reports-list{display:flex; flex-direction:column; gap:14px; min-height:120px;}
+  .r-card{
+    background:var(--paper); border:1px solid var(--line); border-radius:12px; padding:18px 20px;
+  }
+  .r-top{display:flex; justify-content:space-between; align-items:flex-start; gap:12px; margin-bottom:8px;}
+  .r-type{
+    display:inline-flex; align-items:center; gap:6px; font-size:0.78rem; font-weight:700;
+    padding:4px 10px; border-radius:999px; color:#fff;
+  }
+  .r-meta{font-size:0.76rem; color:var(--ink-soft); font-family:'JetBrains Mono'; white-space:nowrap;}
+  .r-loc{font-weight:700; font-size:0.98rem; margin-bottom:4px;}
+  .r-desc{font-size:0.92rem; color:var(--ink-soft);}
+  .r-foot{display:flex; justify-content:space-between; align-items:center; margin-top:10px; font-size:0.78rem; color:var(--ink-soft);}
+  .r-del{background:none; border:none; color:var(--red); font-weight:700; cursor:pointer; font-size:0.78rem;}
+  .empty-state{
+    text-align:center; padding:40px 20px; color:var(--ink-soft); border:1.5px dashed var(--line); border-radius:12px;
+  }
+
+  /* ===== EMERGENCY ===== */
+  .emg-grid{display:grid; grid-template-columns:repeat(4,1fr); gap:18px;}
+  .emg-card{
+    background:var(--paper); border-radius:var(--radius); padding:24px; border:1px solid var(--line);
+    text-align:center;
+  }
+  .emg-card .num{font-family:'JetBrains Mono'; font-size:2.1rem; font-weight:700; color:var(--red); margin-bottom:6px;}
+  .emg-card h4{font-size:0.98rem; margin-bottom:6px;}
+  .emg-card p{font-size:0.82rem; color:var(--ink-soft);}
+
+  /* ===== FOOTER ===== */
+  footer{background:var(--navy-deep); color:#B9C7C4; padding:54px 0 28px;}
+  .foot-grid{display:grid; grid-template-columns:1.4fr 1fr 1fr; gap:40px; margin-bottom:36px;}
+  footer h4{color:#fff; font-size:1rem; margin-bottom:14px;}
+  footer p{font-size:0.9rem; line-height:1.7;}
+  footer ul{list-style:none;}
+  footer ul li{margin-bottom:9px; font-size:0.9rem;}
+  footer ul li a:hover{color:#fff;}
+  .foot-bottom{
+    border-top:1px solid rgba(255,255,255,0.1); padding-top:22px; font-size:0.8rem;
+    display:flex; justify-content:space-between; flex-wrap:wrap; gap:10px;
+  }
+
+  /* ===== MODAL ===== */
+  .modal-overlay{
+    position:fixed; inset:0; background:rgba(8,29,38,0.6); backdrop-filter:blur(3px);
+    display:none; align-items:center; justify-content:center; z-index:1000; padding:20px;
+  }
+  .modal-overlay.show{display:flex;}
+  .modal-box{
+    background:var(--paper); border-radius:18px; width:100%; max-width:400px; padding:32px;
+    box-shadow:0 30px 60px rgba(0,0,0,0.35); position:relative;
+  }
+  .modal-close{position:absolute; top:16px; right:16px; background:none; border:none; cursor:pointer;}
+  .modal-tabs{display:flex; gap:6px; background:var(--cream); border-radius:999px; padding:4px; margin-bottom:22px;}
+  .modal-tabs button{
+    flex:1; padding:9px; border:none; background:transparent; border-radius:999px; font-weight:700;
+    font-size:0.88rem; cursor:pointer; color:var(--ink-soft); font-family:'Hind Siliguri';
+  }
+  .modal-tabs button.active{background:var(--navy-deep); color:#fff;}
+  .modal-box h3{font-size:1.3rem; margin-bottom:4px;}
+  .modal-box .sub{font-size:0.86rem; color:var(--ink-soft); margin-bottom:20px;}
+  #authError{font-size:0.84rem; color:var(--red); font-weight:600; margin-top:8px; min-height:18px;}
+  .full{width:100%; margin-top:6px;}
+
+  /* ===== SCROLL REVEAL ===== */
+  .reveal{opacity:0; transform:translateY(18px); transition:opacity .6s ease, transform .6s ease;}
+  .reveal.in{opacity:1; transform:translateY(0);}
+
+  @media(max-width:920px){
+    .hero .wrap{grid-template-columns:1fr; gap:40px;}
+    .hero h1{font-size:2.4rem;}
+    .hero-art{max-width:340px; margin:0 auto;}
+    .grid-6{grid-template-columns:repeat(2,1fr);}
+    .signal-wrap{grid-template-columns:1fr;}
+    .flag-row{grid-template-columns:repeat(5,1fr);}
+    .report-shell{grid-template-columns:1fr;}
+    .report-form{position:static;}
+    .emg-grid{grid-template-columns:repeat(2,1fr);}
+    .foot-grid{grid-template-columns:1fr; gap:26px;}
+    .nav-links{display:none;}
+    .mobile-toggle{display:block;}
+  }
+</style>
+</head>
+<body>
+
+<div class="rain-bg"></div>
+
+<!-- ===================== NAV ===================== -->
+<header>
+  <nav class="wrap">
+    <div class="brand">
+      <div class="brand-mark">
+        <svg viewBox="0 0 24 24" fill="none" stroke="#F3ECD9" stroke-width="2" stroke-linecap="round"><path d="M3 15c1.5-2 3-2 4.5 0s3 2 4.5 0 3-2 4.5 0 3 2 4.5 0"/><path d="M3 19c1.5-2 3-2 4.5 0s3 2 4.5 0 3-2 4.5 0 3 2 4.5 0"/><path d="M12 3v9M9 9l3 3 3-3"/></svg>
+      </div>
+      <div class="brand-name">প্রস্তুতি<span>.</span></div>
+    </div>
+    <div class="nav-links">
+      <a href="#disasters">দুর্যোগসমূহ</a>
+      <a href="#signal">সংকেত ব্যবস্থা</a>
+      <a href="#timeline">ইতিহাস</a>
+      <a href="#reports">লাইভ রিপোর্ট</a>
+      <a href="#emergency">জরুরি নম্বর</a>
+    </div>
+    <div id="authArea">
+      <button class="btn btn-ghost" id="loginBtn">লগইন</button>
+      <button class="btn btn-primary" id="signupBtn">অ্যাকাউন্ট খুলুন</button>
+    </div>
+  </nav>
+</header>
+
+<!-- ===================== HERO ===================== -->
+<section class="hero">
+  <div class="wrap">
+    <div>
+      <div class="eyebrow">দুর্যোগ প্রস্তুতি তথ্যকেন্দ্র</div>
+      <h1>বাংলাদেশের <span class="accent">প্রাকৃতিক দুর্যোগ</span> নিয়ে সচেতন থাকুন, প্রস্তুত থাকুন।</h1>
+      <p class="lead">বন্যা, ঘূর্ণিঝড়, নদীভাঙন থেকে ভূমিকম্প — বাংলাদেশের প্রতিটি অঞ্চলের মানুষের জন্য নির্ভরযোগ্য তথ্য, সতর্কীকরণ সংকেত এবং কমিউনিটি রিপোর্টিং একই জায়গায়।</p>
+      <div class="hero-cta">
+        <a href="#disasters" class="btn btn-gold">দুর্যোগ সম্পর্কে জানুন</a>
+        <a href="#reports" class="btn btn-ghost">লাইভ রিপোর্ট দেখুন</a>
+      </div>
+      <div class="hero-stats">
+        <div class="stat"><b>৭০০+</b><span>নদী ও উপনদী</span></div>
+        <div class="stat"><b>৩২</b><span>উপকূলীয় জেলা ঝুঁকিপূর্ণ</span></div>
+        <div class="stat"><b>১০</b><span>সংকেত স্তর ব্যবস্থা</span></div>
+      </div>
+    </div>
+    <div class="hero-art">
+      <svg viewBox="0 0 200 200" fill="none">
+        <circle cx="100" cy="100" r="86" stroke="#D9A441" stroke-width="1.2" stroke-dasharray="3 6" opacity="0.5"/>
+        <path d="M40 130c15-18 30-18 45 0s30 18 45 0 30-18 45 0" stroke="#2E8C8F" stroke-width="3" stroke-linecap="round" fill="none"/>
+        <path d="M40 150c15-18 30-18 45 0s30 18 45 0 30-18 45 0" stroke="#EFC978" stroke-width="3" stroke-linecap="round" fill="none" opacity="0.7"/>
+        <path d="M100 40l0 55M100 40l-14 16M100 40l14 16" stroke="#F3ECD9" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/>
+        <circle cx="100" cy="95" r="7" fill="#C13B2F"/>
+      </svg>
+    </div>
+  </div>
+</section>
+
+<!-- ===================== DISASTER TYPES ===================== -->
+<section id="disasters">
+  <div class="wrap">
+    <div class="sec-head reveal">
+      <div class="eyebrow">মূল দুর্যোগসমূহ</div>
+      <h2>বাংলাদেশে যে ৬ ধরনের দুর্যোগ সবচেয়ে বেশি ঘটে</h2>
+      <p>প্রতিটি কার্ডে ক্লিক করে বিস্তারিত কারণ, ঝুঁকিপূর্ণ অঞ্চল ও করণীয় জানুন।</p>
+    </div>
+    <div class="grid-6 reveal" id="disasterGrid"></div>
+  </div>
+</section>
+
+<!-- ===================== SIGNAL SYSTEM (signature) ===================== -->
+<section id="signal" class="band-dark">
+  <div class="wrap">
+    <div class="sec-head reveal">
+      <div class="eyebrow">আবহাওয়া অধিদপ্তরের সংকেত</div>
+      <h2>ঘূর্ণিঝড় সতর্কীকরণ সংকেত (১–১০)</h2>
+      <p>বাংলাদেশ আবহাওয়া অধিদপ্তর সমুদ্র ও নদী বন্দরের জন্য ১০ ধাপের সতর্কীকরণ পতাকা সংকেত ব্যবহার করে। নিচের সংখ্যায় ক্লিক করে প্রতিটি স্তরের অর্থ জানুন।</p>
+    </div>
+    <div class="signal-wrap reveal">
+      <div class="dial-box">
+        <div class="flag-row" id="flagRow"></div>
+        <div class="signal-detail" id="signalDetail">
+          <div class="lvl">সংকেত নং ০১</div>
+          <h4>মহাবিপদ সংকেত এখনও জারি হয়নি</h4>
+          <p>উপরে যেকোনো সংখ্যায় ক্লিক করে সংকেতের অর্থ ও করণীয় দেখুন।</p>
+        </div>
+      </div>
+      <div>
+        <h3 style="font-size:1.4rem; margin-bottom:14px;">সংকেত পেলে কী করবেন?</h3>
+        <ul style="list-style:none; display:flex; flex-direction:column; gap:14px;">
+          <li style="display:flex; gap:12px;"><span class="mono" style="color:var(--gold-light); font-weight:700;">০১</span><span>স্থানীয় রেডিও, টিভি বা মোবাইলে আবহাওয়ার সবশেষ আপডেট নিয়মিত দেখুন।</span></li>
+          <li style="display:flex; gap:12px;"><span class="mono" style="color:var(--gold-light); font-weight:700;">০২</span><span>সংকেত ৭ বা তার বেশি হলে নিকটস্থ ঘূর্ণিঝড় আশ্রয়কেন্দ্রে যাওয়ার প্রস্তুতি নিন।</span></li>
+          <li style="display:flex; gap:12px;"><span class="mono" style="color:var(--gold-light); font-weight:700;">০৩</span><span>জরুরি ব্যাগ প্রস্তুত রাখুন — শুকনো খাবার, পানি, ওষুধ, টর্চলাইট, জরুরি কাগজপত্র।</span></li>
+          <li style="display:flex; gap:12px;"><span class="mono" style="color:var(--gold-light); font-weight:700;">০৪</span><span>নৌকা বা জাহাজ চলাচলকারীরা সংকেত ৩ বা তার বেশি হলে বন্দর ছেড়ে নিরাপদ আশ্রয়ে ফিরে আসুন।</span></li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ===================== TIMELINE ===================== -->
+<section id="timeline">
+  <div class="wrap">
+    <div class="sec-head reveal">
+      <div class="eyebrow">ইতিহাস থেকে শিক্ষা</div>
+      <h2>বাংলাদেশের বড় প্রাকৃতিক দুর্যোগসমূহ</h2>
+      <p>মৃত্যুর সংখ্যা বিভিন্ন সূত্রে ভিন্ন হতে পারে — এখানে সাধারণভাবে উদ্ধৃত আনুমানিক পরিসংখ্যান দেওয়া হয়েছে।</p>
+    </div>
+    <div class="timeline reveal" id="timelineList"></div>
+  </div>
+</section>
+
+<!-- ===================== LIVE REPORTS (Firebase) ===================== -->
+<section id="reports" class="band-cream">
+  <div class="wrap">
+    <div class="sec-head reveal">
+      <div class="eyebrow">কমিউনিটি রিপোর্টিং</div>
+      <h2>লাইভ দুর্যোগ রিপোর্ট</h2>
+      <p>আপনার এলাকার পরিস্থিতি জানান অথবা অন্যদের রিপোর্ট দেখুন — এই অংশটি Firebase দিয়ে রিয়েল-টাইমে কাজ করে।</p>
+    </div>
+    <div class="report-shell reveal">
+      <div class="report-form">
+        <h3>নতুন রিপোর্ট জমা দিন</h3>
+        <p class="hint">রিপোর্ট জমা দিতে লগইন করা প্রয়োজন।</p>
+        <form id="reportForm">
+          <div class="field">
+            <label>দুর্যোগের ধরন</label>
+            <select id="rType" required>
+              <option value="বন্যা">বন্যা</option>
+              <option value="ঘূর্ণিঝড়">ঘূর্ণিঝড়</option>
+              <option value="নদীভাঙন">নদীভাঙন</option>
+              <option value="ভূমিধস">ভূমিধস</option>
+              <option value="খরা">খরা</option>
+              <option value="ভূমিকম্প">ভূমিকম্প</option>
+            </select>
+          </div>
+          <div class="field">
+            <label>এলাকা / জেলা</label>
+            <input type="text" id="rLoc" placeholder="যেমন: শরীয়তপুর সদর" required>
+          </div>
+          <div class="field">
+            <label>বিস্তারিত বর্ণনা</label>
+            <textarea id="rDesc" placeholder="পরিস্থিতি সংক্ষেপে লিখুন..." required></textarea>
+          </div>
+          <div class="field">
+            <label>তীব্রতা</label>
+            <select id="rSev" required>
+              <option value="low">নিম্ন</option>
+              <option value="medium" selected>মাঝারি</option>
+              <option value="high">উচ্চ</option>
+            </select>
+          </div>
+          <button type="submit" class="btn btn-primary full" id="submitReportBtn">রিপোর্ট জমা দিন</button>
+          <div id="formMsg"></div>
+        </form>
+      </div>
+      <div class="reports-list" id="reportsList">
+        <div class="empty-state">রিপোর্ট লোড হচ্ছে...</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ===================== EMERGENCY ===================== -->
+<section id="emergency">
+  <div class="wrap">
+    <div class="sec-head reveal">
+      <div class="eyebrow">জরুরি সহায়তা</div>
+      <h2>জরুরি প্রয়োজনে যোগাযোগ</h2>
+      <p>বিপদে পড়লে দেরি না করে নিচের নম্বরে কল করুন।</p>
+    </div>
+    <div class="emg-grid reveal">
+      <div class="emg-card"><div class="num">৯৯৯</div><h4>জাতীয় জরুরি সেবা</h4><p>পুলিশ, ফায়ার সার্ভিস ও অ্যাম্বুলেন্স — ২৪ ঘণ্টা টোল-ফ্রি</p></div>
+      <div class="emg-card"><div class="num">১০৯০</div><h4>দুর্যোগ সতর্কীকরণ হেল্পলাইন</h4><p>আবহাওয়া ও দুর্যোগ সংক্রান্ত সরকারি তথ্যসেবা</p></div>
+      <div class="emg-card"><div class="num">১০৯</div><h4>নারী ও শিশু সহায়তা</h4><p>নির্যাতন প্রতিরোধ জাতীয় হেল্পলাইন</p></div>
+      <div class="emg-card"><div class="num">BDRCS</div><h4>রেড ক্রিসেন্ট সোসাইটি</h4><p>স্থানীয় ইউনিটের মাধ্যমে ত্রাণ ও উদ্ধার সহায়তা</p></div>
+    </div>
+  </div>
+</section>
+
+<!-- ===================== FOOTER ===================== -->
+<footer>
+  <div class="wrap">
+    <div class="foot-grid">
+      <div>
+        <h4>প্রস্তুতি.</h4>
+        <p>বাংলাদেশের মানুষের জন্য তৈরি একটি প্রাকৃতিক দুর্যোগ সচেতনতা ও কমিউনিটি রিপোর্টিং প্ল্যাটফর্ম। তথ্য শুধুমাত্র সাধারণ সচেতনতার উদ্দেশ্যে — জরুরি অবস্থায় সবসময় সরকারি সতর্কীকরণ অনুসরণ করুন।</p>
+      </div>
+      <div>
+        <h4>দ্রুত লিংক</h4>
+        <ul>
+          <li><a href="#disasters">দুর্যোগসমূহ</a></li>
+          <li><a href="#signal">সংকেত ব্যবস্থা</a></li>
+          <li><a href="#timeline">ইতিহাস</a></li>
+          <li><a href="#reports">লাইভ রিপোর্ট</a></li>
+        </ul>
+      </div>
+      <div>
+        <h4>জরুরি</h4>
+        <ul>
+          <li>জাতীয় জরুরি সেবা: ৯৯৯</li>
+          <li>দুর্যোগ হেল্পলাইন: ১০৯০</li>
+          <li>নারী ও শিশু সহায়তা: ১০৯</li>
+        </ul>
+      </div>
+    </div>
+    <div class="foot-bottom">
+      <span>© ২০২৬ প্রস্তুতি — শুধুমাত্র সচেতনতামূলক তথ্যের জন্য তৈরি।</span>
+      <span>Firebase দ্বারা চালিত</span>
+    </div>
+  </div>
+</footer>
+
+<!-- ===================== AUTH MODAL ===================== -->
+<div class="modal-overlay" id="authModal">
+  <div class="modal-box">
+    <button class="modal-close" id="modalClose">
+      <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#4A5A56" stroke-width="2" stroke-linecap="round"><path d="M18 6L6 18M6 6l12 12"/></svg>
+    </button>
+    <div class="modal-tabs">
+      <button id="tabLogin" class="active">লগইন</button>
+      <button id="tabSignup">অ্যাকাউন্ট খুলুন</button>
+    </div>
+
+    <div id="loginPane">
+      <h3>ফিরে আসার জন্য ধন্যবাদ</h3>
+      <p class="sub">আপনার ইমেইল ও পাসওয়ার্ড দিন</p>
+      <div class="field"><label>ইমেইল</label><input type="email" id="loginEmail" placeholder="you@example.com"></div>
+      <div class="field"><label>পাসওয়ার্ড</label><input type="password" id="loginPass" placeholder="••••••••"></div>
+      <button class="btn btn-primary full" id="doLogin">লগইন করুন</button>
+    </div>
+
+    <div id="signupPane" style="display:none;">
+      <h3>নতুন অ্যাকাউন্ট</h3>
+      <p class="sub">রিপোর্ট জমা দিতে একটি অ্যাকাউন্ট তৈরি করুন</p>
+      <div class="field"><label>নাম</label><input type="text" id="signupName" placeholder="আপনার নাম"></div>
+      <div class="field"><label>ইমেইল</label><input type="email" id="signupEmail" placeholder="you@example.com"></div>
+      <div class="field"><label>পাসওয়ার্ড</label><input type="password" id="signupPass" placeholder="কমপক্ষে ৬ অক্ষর"></div>
+      <button class="btn btn-primary full" id="doSignup">অ্যাকাউন্ট তৈরি করুন</button>
+    </div>
+
+    <div id="authError"></div>
+  </div>
+</div>
+
+<!-- ===================== FIREBASE SDK ===================== -->
+<script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-app-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-auth-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore-compat.js"></script>
+
+<script>
+/* =========================================================
+   ⚠️ এখানে আপনার নিজস্ব Firebase প্রজেক্টের কনফিগ বসান।
+   Firebase Console → Project settings → General → Your apps → SDK setup and configuration
+   ========================================================= */
+const firebaseConfig = {
+  apiKey: "YOUR_API_KEY",
+  authDomain: "YOUR_PROJECT.firebaseapp.com",
+  projectId: "YOUR_PROJECT_ID",
+  storageBucket: "YOUR_PROJECT.appspot.com",
+  messagingSenderId: "YOUR_SENDER_ID",
+  appId: "YOUR_APP_ID"
+};
+
+let auth, db, firebaseReady = false;
+try{
+  firebase.initializeApp(firebaseConfig);
+  auth = firebase.auth();
+  db = firebase.firestore();
+  firebaseReady = true;
+}catch(e){
+  console.warn("Firebase init failed — config বসাতে হবে।", e);
+}
+
+/* ===================== DATA: DISASTER TYPES ===================== */
+const disasters = [
+  {
+    icon: `<path d="M2 12h20M4 8c1.5-2 3-2 4.5 0s3 2 4.5 0 3-2 4.5 0 3 2 4.5 0M4 16c1.5-2 3-2 4.5 0s3 2 4.5 0 3-2 4.5 0 3 2 4.5 0"/>`,
+    color: "#1C6E71", title: "বন্যা", tag: "বর্ষা ও উজানের ঢল",
+    detail: `<b>কারণ:</b> ভারী বর্ষণ, উজান থেকে নেমে আসা পানি এবং নদীর তীর উপচে পড়া।<br><b>ঝুঁকিপূর্ণ অঞ্চল:</b> যমুনা, পদ্মা ও মেঘনা অববাহিকা, সুনামগঞ্জ-সিলেট হাওর এলাকা।<ul><li>উঁচু স্থানে গুরুত্বপূর্ণ কাগজপত্র ও মূল্যবান জিনিস সরিয়ে রাখুন</li><li>বিদ্যুৎ সংযোগ বন্ধ রাখুন পানি ঢোকার আগে</li><li>বিশুদ্ধ পানি মজুত রাখুন</li></ul>`
+  },
+  {
+    icon: `<path d="M12 3a9 9 0 100 18 9 9 0 000-18z"/><path d="M12 3c3 3 3 15 0 18M3 12c3-3 15-3 18 0"/>`,
+    color:"#C13B2F", title:"ঘূর্ণিঝড়", tag:"উপকূলীয় প্রবল বাতাস ও জলোচ্ছ্বাস",
+    detail:`<b>কারণ:</b> বঙ্গোপসাগরে সৃষ্ট ঘূর্ণিঝড় উপকূলে আঘাত হানে, সাথে থাকে জলোচ্ছ্বাস।<br><b>ঝুঁকিপূর্ণ অঞ্চল:</b> কক্সবাজার, ভোলা, পটুয়াখালী, বরগুনা, খুলনা, সাতক্ষীরা।<ul><li>সংকেত ৭+ হলে আশ্রয়কেন্দ্রে যান</li><li>গবাদি পশু নিরাপদ স্থানে সরান</li><li>নৌকা-জাহাজ নিরাপদ আশ্রয়ে ফেরত আনুন</li></ul>`
+  },
+  {
+    icon: `<path d="M3 20c4-6 8-6 9-14 1 8 5 8 9 14"/><path d="M3 20h18"/>`,
+    color:"#8A6A2F", title:"নদীভাঙন", tag:"তীরবর্তী ভূমি বিলুপ্তি",
+    detail:`<b>কারণ:</b> স্রোতের তীব্রতা ও পলি সরে যাওয়ায় নদীর তীর ক্রমাগত ভেঙে পড়ে।<br><b>ঝুঁকিপূর্ণ অঞ্চল:</b> শরীয়তপুর, চাঁদপুর, বগুড়া, গাইবান্ধা, কুড়িগ্রাম।<ul><li>ভাঙন-সতর্কীকরণ পোস্টার ও পাউবো'র তথ্য অনুসরণ করুন</li><li>ভাঙনপ্রবণ এলাকায় স্থায়ী স্থাপনা এড়িয়ে চলুন</li><li>স্থানীয় প্রশাসনে ঝুঁকি রিপোর্ট করুন</li></ul>`
+  },
+  {
+    icon: `<path d="M12 2v6M12 2l-3 3M12 2l3 3M4 20c2-8 6-10 8-10s6 2 8 10"/>`,
+    color:"#2E8C8F", title:"ভূমিধস", tag:"পাহাড়ি ঢালের ধস",
+    detail:`<b>কারণ:</b> টানা বৃষ্টিতে পাহাড়ের মাটি আলগা হয়ে ধসে পড়ে, পাহাড় কাটার কারণেও ঝুঁকি বাড়ে।<br><b>ঝুঁকিপূর্ণ অঞ্চল:</b> চট্টগ্রাম, বান্দরবান, রাঙামাটি, কক্সবাজারের পাহাড়ি এলাকা।<ul><li>টানা বৃষ্টিতে পাহাড়ের ঢাল থেকে দূরে থাকুন</li><li>ফাটল বা মাটি সরে যাওয়ার লক্ষণ দেখলে দ্রুত সরে যান</li><li>ঝুঁকিপূর্ণ বসতি অবিলম্বে প্রশাসনকে জানান</li></ul>`
+  },
+  {
+    icon: `<circle cx="12" cy="12" r="5"/><path d="M12 2v3M12 19v3M2 12h3M19 12h3"/>`,
+    color:"#D9A441", title:"খরা", tag:"দীর্ঘ শুষ্ক মৌসুম",
+    detail:`<b>কারণ:</b> দীর্ঘ সময় বৃষ্টিপাত না হওয়ায় মাটির আর্দ্রতা কমে ফসলহানি ঘটে।<br><b>ঝুঁকিপূর্ণ অঞ্চল:</b> রাজশাহী, চাঁপাইনবাবগঞ্জ, নওগাঁ, বরেন্দ্র অঞ্চল।<ul><li>পানি সংরক্ষণ ও সেচ ব্যবস্থাপনা উন্নত করুন</li><li>খরা-সহনশীল ফসলের জাত ব্যবহার করুন</li><li>ভূগর্ভস্থ পানির স্তর নিয়মিত পর্যবেক্ষণ করুন</li></ul>`
+  },
+  {
+    icon: `<path d="M2 14l4-4 3 3 5-7 4 4 4-3"/><path d="M2 20h20"/>`,
+    color:"#0E2F3C", title:"ভূমিকম্প", tag:"টেকটোনিক প্লেট সঞ্চালন",
+    detail:`<b>কারণ:</b> বাংলাদেশ একাধিক টেকটোনিক প্লেটের সংযোগস্থলে অবস্থিত হওয়ায় ভূমিকম্প-ঝুঁকি রয়েছে।<br><b>ঝুঁকিপূর্ণ অঞ্চল:</b> সিলেট, চট্টগ্রাম, ঢাকা মহানগর (ঘনবসতির কারণে ঝুঁকি বেশি)।<ul><li>কম্পন অনুভব করলে "থামুন, আড়াল নিন, ধরে থাকুন" — ডেস্কের নিচে আশ্রয় নিন</li><li>জানালা ও কাচ থেকে দূরে থাকুন</li><li>ভবন নির্মাণে বিল্ডিং কোড মেনে চলুন</li></ul>`
+  }
+];
+
+const grid = document.getElementById('disasterGrid');
+disasters.forEach((d,i)=>{
+  const card = document.createElement('div');
+  card.className = 'dcard';
+  card.innerHTML = `
+    <div class="icon-wrap" style="background:${d.color}">
+      <svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">${d.icon}</svg>
+    </div>
+    <h3>${d.title}</h3>
+    <p class="tag">${d.tag}</p>
+    <div class="more">বিস্তারিত দেখুন <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M6 9l6 6 6-6"/></svg></div>
+    <div class="details">${d.detail}</div>
+  `;
+  card.addEventListener('click', ()=> card.classList.toggle('open'));
+  grid.appendChild(card);
+});
+
+/* ===================== DATA: SIGNAL FLAGS ===================== */
+const signals = [
+  {n:1, title:"দূরবর্তী কবলিতসংকেত", desc:"সমুদ্রে লঘুচাপ সৃষ্টি হয়েছে; বন্দর ও উপকূল থেকে অনেক দূরে অবস্থান করছে, তবে সতর্ক থাকুন।"},
+  {n:2, title:"দূরবর্তী হুঁশিয়ারি সংকেত", desc:"ঝড় বন্দর থেকে দূরে থাকলেও গতিপথ পরিবর্তন করে এগিয়ে আসতে পারে।"},
+  {n:3, title:"স্থানীয় সতর্কতা সংকেত", desc:"বন্দর অপেক্ষাকৃত কাছাকাছি ক্ষতিকর ঝড়ো আবহাওয়ার সম্মুখীন হতে পারে।"},
+  {n:4, title:"স্থানীয় হুঁশিয়ারি সংকেত", desc:"বন্দর মাঝারি প্রবল ঝড়ো হাওয়ার কবলে পড়তে পারে, ছোট নৌযান আশ্রয় নিক।"},
+  {n:5, title:"বিপদ সংকেত (ডান দিক)", desc:"ঘূর্ণিঝড়ের কেন্দ্র বন্দরের ডান দিক দিয়ে অতিক্রম করবে বলে ধারণা করা হচ্ছে; সমুদ্র উত্তাল থাকবে।"},
+  {n:6, title:"বিপদ সংকেত (বাম দিক)", desc:"ঘূর্ণিঝড়ের কেন্দ্র বন্দরের বাম দিক দিয়ে অতিক্রম করবে; উপকূলে জলোচ্ছ্বাসের আশঙ্কা।"},
+  {n:7, title:"বিপদ সংকেত (উপর দিয়ে)", desc:"ঘূর্ণিঝড়ের কেন্দ্র বন্দরের ওপর দিয়ে অতিক্রম করবে বলে আশঙ্কা — আশ্রয়কেন্দ্রে যাওয়ার সময়।"},
+  {n:8, title:"মহাবিপদ সংকেত (ডান দিক)", desc:"তীব্র ঘূর্ণিঝড় বন্দরের ওপর দিয়ে বা কাছ দিয়ে অতিক্রম করবে, কেন্দ্র ডান দিকে — তাৎক্ষণিক আশ্রয় নিন।"},
+  {n:9, title:"মহাবিপদ সংকেত (বাম দিক)", desc:"তীব্র ঘূর্ণিঝড়ের কেন্দ্র বাম দিক দিয়ে অতিক্রম করবে — ভয়াবহ জলোচ্ছ্বাসের ঝুঁকি।"},
+  {n:10,title:"মহাবিপদ সংকেত (সরাসরি)", desc:"অত্যন্ত ভয়াবহ ঘূর্ণিঝড় সরাসরি বন্দর অতিক্রম করবে — সর্বোচ্চ সতর্কতা, অবিলম্বে নিরাপদ আশ্রয়ে যান।"}
+];
+const flagRow = document.getElementById('flagRow');
+const signalDetail = document.getElementById('signalDetail');
+signals.forEach(s=>{
+  const b = document.createElement('div');
+  b.className = 'flag-btn';
+  b.innerHTML = `<b>${s.n}</b><span>সংকেত</span>`;
+  b.addEventListener('click', ()=>{
+    document.querySelectorAll('.flag-btn').forEach(el=>el.classList.remove('active'));
+    b.classList.add('active');
+    signalDetail.innerHTML = `<div class="lvl">সংকেত নং ${String(s.n).padStart(2,'0')}</div><h4>${s.title}</h4><p>${s.desc}</p>`;
+  });
+  flagRow.appendChild(b);
+});
+
+/* ===================== DATA: TIMELINE ===================== */
+const events = [
+  {y:"১৯৭০", t:"ভোলা ঘূর্ণিঝড়", d:"ইতিহাসের অন্যতম ভয়াবহ ঘূর্ণিঝড়, উপকূলীয় অঞ্চলে আনুমানিক কয়েক লক্ষ মানুষের প্রাণহানি ঘটে।"},
+  {y:"১৯৮৮", t:"ভয়াবহ বন্যা", d:"দেশের প্রায় দুই-তৃতীয়াংশ এলাকা প্লাবিত হয়, ব্যাপক অবকাঠামোগত ক্ষতি হয়।"},
+  {y:"১৯৯১", t:"চট্টগ্রাম-কক্সবাজার ঘূর্ণিঝড়", d:"প্রবল জলোচ্ছ্বাসে উপকূলীয় এলাকায় ব্যাপক প্রাণহানি ও ক্ষয়ক্ষতি হয়।"},
+  {y:"১৯৯৮", t:"দীর্ঘস্থায়ী বন্যা", d:"টানা প্রায় দুই মাস স্থায়ী বন্যায় দেশের বিস্তীর্ণ অঞ্চল প্লাবিত থাকে।"},
+  {y:"২০০৭", t:"ঘূর্ণিঝড় সিডর", d:"দক্ষিণ-পশ্চিম উপকূলে আঘাত হানা এক ভয়াবহ ঘূর্ণিঝড়, হাজার হাজার মানুষ ক্ষতিগ্রস্ত হয়।"},
+  {y:"২০০৯", t:"ঘূর্ণিঝড় আইলা", d:"খুলনা-সাতক্ষীরা উপকূলে বাঁধ ভেঙে দীর্ঘমেয়াদী জলাবদ্ধতা সৃষ্টি করে।"},
+  {y:"২০২০", t:"ঘূর্ণিঝড় আম্পান", d:"বঙ্গোপসাগরের অন্যতম শক্তিশালী ঘূর্ণিঝড়, উপকূলীয় এলাকায় ব্যাপক ক্ষয়ক্ষতি করে।"},
+  {y:"২০২২", t:"সিলেট-সুনামগঞ্জ আকস্মিক বন্যা", d:"অতিবৃষ্টি ও উজানের ঢলে হাওর অঞ্চলে ভয়াবহ আকস্মিক বন্যা দেখা দেয়।"}
+];
+const tl = document.getElementById('timelineList');
+events.forEach(e=>{
+  const item = document.createElement('div');
+  item.className = 't-item';
+  item.innerHTML = `<div class="year">${e.y}</div><h4>${e.t}</h4><p>${e.d}</p>`;
+  tl.appendChild(item);
+});
+
+/* ===================== REVEAL ON SCROLL ===================== */
+const revealEls = document.querySelectorAll('.reveal');
+const io = new IntersectionObserver(entries=>{
+  entries.forEach(en=>{ if(en.isIntersecting){ en.target.classList.add('in'); io.unobserve(en.target);} });
+},{threshold:0.12});
+revealEls.forEach(el=>io.observe(el));
+
+/* ===================== AUTH MODAL LOGIC ===================== */
+const authModal = document.getElementById('authModal');
+const openModal = (tab)=>{
+  authModal.classList.add('show');
+  switchTab(tab);
+  document.getElementById('authError').textContent = '';
+};
+document.getElementById('loginBtn').addEventListener('click', ()=>openModal('login'));
+document.getElementById('signupBtn').addEventListener('click', ()=>openModal('signup'));
+document.getElementById('modalClose').addEventListener('click', ()=> authModal.classList.remove('show'));
+authModal.addEventListener('click', (e)=>{ if(e.target === authModal) authModal.classList.remove('show'); });
+
+function switchTab(tab){
+  const isLogin = tab === 'login';
+  document.getElementById('tabLogin').classList.toggle('active', isLogin);
+  document.getElementById('tabSignup').classList.toggle('active', !isLogin);
+  document.getElementById('loginPane').style.display = isLogin ? 'block' : 'none';
+  document.getElementById('signupPane').style.display = isLogin ? 'none' : 'block';
+}
+document.getElementById('tabLogin').addEventListener('click', ()=>switchTab('login'));
+document.getElementById('tabSignup').addEventListener('click', ()=>switchTab('signup'));
+
+function showAuthError(msg){ document.getElementById('authError').textContent = msg; }
+
+document.getElementById('doLogin').addEventListener('click', ()=>{
+  if(!firebaseReady) return showAuthError('Firebase কনফিগ করা হয়নি — কোড দেখুন।');
+  const email = document.getElementById('loginEmail').value.trim();
+  const pass = document.getElementById('loginPass').value;
+  if(!email || !pass) return showAuthError('ইমেইল ও পাসওয়ার্ড দিন।');
+  auth.signInWithEmailAndPassword(email, pass)
+    .then(()=> authModal.classList.remove('show'))
+    .catch(err=> showAuthError(translateAuthError(err.code)));
+});
+
+document.getElementById('doSignup').addEventListener('click', ()=>{
+  if(!firebaseReady) return showAuthError('Firebase কনফিগ করা হয়নি — কোড দেখুন।');
+  const name = document.getElementById('signupName').value.trim();
+  const email = document.getElementById('signupEmail').value.trim();
+  const pass = document.getElementById('signupPass').value;
+  if(!name || !email || !pass) return showAuthError('সব ঘর পূরণ করুন।');
+  auth.createUserWithEmailAndPassword(email, pass)
+    .then(cred => cred.user.updateProfile({displayName:name}))
+    .then(()=> authModal.classList.remove('show'))
+    .catch(err=> showAuthError(translateAuthError(err.code)));
+});
+
+function translateAuthError(code){
+  const map = {
+    'auth/email-already-in-use':'এই ইমেইল দিয়ে আগেই অ্যাকাউন্ট খোলা হয়েছে।',
+    'auth/invalid-email':'সঠিক ইমেইল ঠিকানা দিন।',
+    'auth/weak-password':'পাসওয়ার্ড কমপক্ষে ৬ অক্ষরের হতে হবে।',
+    'auth/wrong-password':'পাসওয়ার্ড সঠিক নয়।',
+    'auth/user-not-found':'এই ইমেইলে কোনো অ্যাকাউন্ট পাওয়া যায়নি।',
+    'auth/invalid-credential':'ইমেইল বা পাসওয়ার্ড সঠিক নয়।'
+  };
+  return map[code] || 'কিছু একটা সমস্যা হয়েছে, আবার চেষ্টা করুন।';
+}
+
+/* ===================== AUTH STATE ===================== */
+const authArea = document.getElementById('authArea');
+function renderAuthArea(user){
+  if(user){
+    authArea.innerHTML = `
+      <div class="user-chip"><span class="user-dot"></span>${user.displayName || user.email}</div>
+      <button class="btn btn-ghost" id="logoutBtn">লগআউট</button>
+    `;
+    document.getElementById('logoutBtn').addEventListener('click', ()=> auth.signOut());
+    document.getElementById('submitReportBtn').disabled = false;
+  }else{
+    authArea.innerHTML = `
+      <button class="btn btn-ghost" id="loginBtn">লগইন</button>
+      <button class="btn btn-primary" id="signupBtn">অ্যাকাউন্ট খুলুন</button>
+    `;
+    document.getElementById('loginBtn').addEventListener('click', ()=>openModal('login'));
+    document.getElementById('signupBtn').addEventListener('click', ()=>openModal('signup'));
+    document.getElementById('submitReportBtn').disabled = false; // still allow click -> shows message
+  }
+}
+if(firebaseReady){
+  auth.onAuthStateChanged(user=>{
+    renderAuthArea(user);
+    window.currentUser = user;
+  });
+}else{
+  renderAuthArea(null);
+}
+
+/* ===================== REPORTS: SUBMIT + LIVE LIST ===================== */
+const typeColors = {"বন্যা":"#1C6E71","ঘূর্ণিঝড়":"#C13B2F","নদীভাঙন":"#8A6A2F","ভূমিধস":"#2E8C8F","খরা":"#D9A441","ভূমিকম্প":"#0E2F3C"};
+const sevLabel = {low:"নিম্ন তীব্রতা", medium:"মাঝারি তীব্রতা", high:"উচ্চ তীব্রতা"};
+
+document.getElementById('reportForm').addEventListener('submit', function(e){
+  e.preventDefault();
+  const msg = document.getElementById('formMsg');
+  if(!firebaseReady){ msg.style.color='var(--red)'; msg.textContent='Firebase কনফিগ করা হয়নি।'; return; }
+  if(!window.currentUser){ msg.style.color='var(--red)'; msg.textContent='রিপোর্ট জমা দিতে আগে লগইন করুন।'; openModal('login'); return; }
+
+  const payload = {
+    type: document.getElementById('rType').value,
+    location: document.getElementById('rLoc').value.trim(),
+    description: document.getElementById('rDesc').value.trim(),
+    severity: document.getElementById('rSev').value,
+    userName: window.currentUser.displayName || window.currentUser.email,
+    userId: window.currentUser.uid,
+    createdAt: firebase.firestore.FieldValue.serverTimestamp()
+  };
+  msg.style.color = 'var(--ink-soft)';
+  msg.textContent = 'জমা দেওয়া হচ্ছে...';
+  db.collection('reports').add(payload)
+    .then(()=>{
+      msg.style.color = '#3E9C4F';
+      msg.textContent = 'রিপোর্ট সফলভাবে জমা হয়েছে। ধন্যবাদ!';
+      this.reset();
+    })
+    .catch(err=>{
+      msg.style.color = 'var(--red)';
+      msg.textContent = 'সমস্যা হয়েছে: ' + err.message;
+    });
+});
+
+const reportsList = document.getElementById('reportsList');
+function timeAgo(ts){
+  if(!ts) return 'এখনই';
+  const diff = Math.floor((Date.now() - ts.toDate().getTime())/1000);
+  if(diff < 60) return 'কিছুক্ষণ আগে';
+  if(diff < 3600) return Math.floor(diff/60) + ' মিনিট আগে';
+  if(diff < 86400) return Math.floor(diff/3600) + ' ঘণ্টা আগে';
+  return Math.floor(diff/86400) + ' দিন আগে';
+}
+
+if(firebaseReady){
+  db.collection('reports').orderBy('createdAt','desc').limit(25)
+    .onSnapshot(snap=>{
+      if(snap.empty){
+        reportsList.innerHTML = `<div class="empty-state">এখনো কোনো রিপোর্ট নেই। প্রথম রিপোর্টটি আপনিই দিন!</div>`;
+        return;
+      }
+      reportsList.innerHTML = '';
+      snap.forEach(doc=>{
+        const r = doc.data();
+        const color = typeColors[r.type] || '#1C6E71';
+        const isOwner = window.currentUser && r.userId === window.currentUser.uid;
+        const card = document.createElement('div');
+        card.className = 'r-card';
+        card.innerHTML = `
+          <div class="r-top">
+            <span class="r-type" style="background:${color}">${r.type}</span>
+            <span class="r-meta">${timeAgo(r.createdAt)}</span>
+          </div>
+          <div class="r-loc">${r.location}</div>
+          <div class="r-desc">${r.description}</div>
+          <div class="r-foot">
+            <span>${sevLabel[r.severity] || ''} · ${r.userName || 'অজ্ঞাত'}</span>
+            ${isOwner ? `<button class="r-del" data-id="${doc.id}">মুছে ফেলুন</button>` : ''}
+          </div>
+        `;
+        reportsList.appendChild(card);
+      });
+      document.querySelectorAll('.r-del').forEach(btn=>{
+        btn.addEventListener('click', ()=> db.collection('reports').doc(btn.dataset.id).delete());
+      });
+    }, err=>{
+      reportsList.innerHTML = `<div class="empty-state">রিপোর্ট লোড করা যায়নি — Firestore নিয়ম বা কনফিগ পরীক্ষা করুন।</div>`;
+      console.error(err);
+    });
+}else{
+  reportsList.innerHTML = `<div class="empty-state">Firebase কনফিগার করা হয়নি। উপরে script ট্যাগে <b>firebaseConfig</b> বসান।</div>`;
+}
+</script>
+</body>
+</html>
